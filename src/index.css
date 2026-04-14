@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222 47% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 262 83% 58%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+
+    --radius: 0.75rem;
+
+    /* Modern tokens */
+    --topbar-bg: 222 47% 11%;
+    --topbar-fg: 210 40% 98%;
+    --panel-bg: 210 40% 99%;
+    --panel-border: 214.3 31.8% 91.4%;
+    --step-locked: 215.4 16.3% 56.9%;
+    --step-complete: 142.1 70.6% 45.3%;
+    --step-active: 221.2 83.2% 53.3%;
+    --step-error: 0 84.2% 60.2%;
+  }
+
+  .dark {
+    --background: 222 47% 4%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 6%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 6%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222 47% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 262 83% 58%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans selection:bg-primary/20;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 dark:bg-black/70 backdrop-blur-md border border-white/20 dark:border-white/10;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-primary via-primary to-accent;
+  }
+
+  .mesh-gradient {
+    background-color: hsla(210,40%,98%,1);
+    background-image:
+      radial-gradient(at 0% 0%, hsla(221,83%,53%,0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, hsla(262,83%,58%,0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(221,83%,53%,0.1) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, hsla(262,83%,58%,0.1) 0px, transparent 50%);
+  }
+
+  .dark .mesh-gradient {
+    background-color: hsla(222,47%,4%,1);
+    background-image:
+      radial-gradient(at 0% 0%, hsla(221,83%,53%,0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, hsla(262,83%,58%,0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(221,83%,53%,0.05) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, hsla(262,83%,58%,0.05) 0px, transparent 50%);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/30 transition-colors;
+}
+
+/* Print styles for resume export */
+@media print {
+  @page {
+    margin: 0.6in;
+    size: letter;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  nav, .print\:hidden {
+    display: none !important;
+  }
+
+  #resume-print-area {
+    max-width: 100% !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  #resume-print-area * {
+    color: black !important;
+    background: transparent !important;
+    border-color: #ddd !important;
+  }
+
+  #resume-print-area h1,
+  #resume-print-area h2,
+  #resume-print-area h3 {
+    color: black !important;
+  }
+
+  /* Prevent section breaks */
+  section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Prevent orphaned headers */
+  h2, h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* Keep entries together */
+  section > div > div {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
